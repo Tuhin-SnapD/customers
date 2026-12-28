@@ -250,7 +250,7 @@ func (r *sqlAccountRepository) getLatestAccountOFACSearch(accountID string) (*cl
 
 	row := stmt.QueryRow(accountID)
 	var res client.OfacSearch
-	if err := row.Scan(&res.EntityID, &res.SdnType, &res.SdnType, &res.Match, &res.CreatedAt); err != nil {
+	if err := row.Scan(&res.EntityID, &res.SdnName, &res.SdnType, &res.Match, &res.CreatedAt); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil // nothing found
 		}
